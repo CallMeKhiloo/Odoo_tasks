@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="view_patient_form" model="ir.actions.act_window">
+            <field name="name">Patient Data</field>
+            <field name="res_model">hms.patient</field>
+        </record>
+
+        <menuitem name="patients" id="menu_patients" />
+        <menuitem name="Create Patient" id="menu_create_patient" parent="menu_patients" action="view_patient_form"/>
+    </data>
+</odoo>
