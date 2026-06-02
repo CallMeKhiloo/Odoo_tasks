@@ -5,5 +5,7 @@
     'author': 'Mohammed',
     'data': [
         'views/patient_views.xml',
+        'views/department_views.xml',
+        'views/doctor_views.xml',
     ]
 }

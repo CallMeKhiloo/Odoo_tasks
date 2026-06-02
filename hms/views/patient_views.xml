@@ -1,11 +1,62 @@
 <odoo>
     <data>
+        <record id="patient_list_view" model="ir.ui.view">
+            <field name="name">Patient List</field>
+            <field name="model">hms.patient</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="first_name" />
+                    <field name="last_name" />
+                    <field name="age" />
+                </list>
+            </field>
+        </record>
+
+        <record id="patient_form_view" model="ir.ui.view">
+            <field name="name">Patient Form</field>
+            <field name="model">hms.patient</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="update_state" string="Update State" type="object" />
+                        <field name="state" widget="statusbar" options="{'clickable': True}" />
+                    </header>
+                    <sheet>
+                        <group string="Patient Information">
+                            <field name="first_name" />
+                            <field name="last_name" />
+                            <field name="age" />
+                            <field name="blood_type" />
+                            <field name="pcr" />
+                            <field name="cr_ratio" required="pcr==True and cr_ratio==0.00" />
+                            <field name="history" invisible="age&lt;50" />
+                        </group>
+                        <notebook>
+                            <page name="department_info" string="Department Information">
+                                <group>
+                                    <field name="department_id" domain="[('is_opened', '=', True)]" />
+                                    <field name="department_capacity" readonly="1" />
+                                </group>
+                            </page>
+                            <page name="doctors_info" string="Doctors Information">
+                                <group>
+                                    <field name="doctors_ids" widget="many2many_tags"
+                                        readonly="department_id==False" />
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
         <record id="view_patient_form" model="ir.actions.act_window">
             <field name="name">Patient Data</field>
             <field name="res_model">hms.patient</field>
         </record>
 
         <menuitem name="patients" id="menu_patients" />
-        <menuitem name="Create Patient" id="menu_create_patient" parent="menu_patients" action="view_patient_form"/>
+        <menuitem name="Create Patient" id="menu_create_patient" parent="menu_patients"
+            action="view_patient_form" />
     </data>
 </odoo>

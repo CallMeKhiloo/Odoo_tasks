@@ -1,0 +1,23 @@
+<odoo>
+    <data>
+        <record id="doctor_list_view" model="ir.ui.view">
+            <field name="name">Doctor List</field>
+            <field name="model">hms.doctor</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="first_name" />
+                    <field name="last_name" />
+                </list>
+            </field>
+
+        </record>
+
+        <record id="view_doctor_form" model="ir.actions.act_window">
+            <field name="name">Doctor Data</field>
+            <field name="res_model">hms.doctor</field>
+        </record>
+
+        <menuitem name="doctors" id="menu_doctors" />
+        <menuitem name="Create Doctor" id="menu_create_doctor" parent="menu_doctors" action="view_doctor_form"/>
+    </data>
+</odoo>

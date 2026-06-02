@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+        <record id="view_department_form" model="ir.actions.act_window">
+            <field name="name">Department Data</field>
+            <field name="res_model">hms.department</field>
+        </record>
+
+        <menuitem name="departments" id="menu_departments" />
+        <menuitem name="Create Department" id="menu_create_department" parent="menu_departments" action="view_department_form"/>
+    </data>
+</odoo>
