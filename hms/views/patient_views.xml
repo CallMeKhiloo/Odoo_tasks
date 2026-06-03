@@ -25,6 +25,8 @@
                         <group string="Patient Information">
                             <field name="first_name" />
                             <field name="last_name" />
+                            <field name="birth_date" />
+                            <field name="email" />
                             <field name="age" />
                             <field name="blood_type" />
                             <field name="pcr" />
@@ -55,8 +57,8 @@
             <field name="res_model">hms.patient</field>
         </record>
 
-        <menuitem name="patients" id="menu_patients" />
-        <menuitem name="Create Patient" id="menu_create_patient" parent="menu_patients"
+        <menuitem name="hms" id="menu_hms" />
+        <menuitem name="Patients" id="menu_create_patient" parent="menu_hms"
             action="view_patient_form" />
     </data>
 </odoo>

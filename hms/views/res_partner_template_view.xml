@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="view_res_partner_form_inherit" model="ir.ui.view">
+            <field name="name">res_partner form view</field>
+            <field name="model">res.partner</field>
+            <field name='inherit_id' ref='base.view_partner_form' />
+            <field name="arch" type="xml">
+                <group name="misc" position="inside">
+                    <field name="related_patient_id" />
+                </group>
+                <field name="vat" position="attributes">
+                    <attribute name='required'>1</attribute>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

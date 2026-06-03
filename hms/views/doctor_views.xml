@@ -17,7 +17,6 @@
             <field name="res_model">hms.doctor</field>
         </record>
 
-        <menuitem name="doctors" id="menu_doctors" />
-        <menuitem name="Create Doctor" id="menu_create_doctor" parent="menu_doctors" action="view_doctor_form"/>
+        <menuitem name="Doctors" id="menu_create_doctor" parent="menu_hms" action="view_doctor_form"/>
     </data>
 </odoo>

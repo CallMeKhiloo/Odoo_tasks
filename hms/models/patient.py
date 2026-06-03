@@ -1,4 +1,6 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+import re
 
 class Patient(models.Model):
     _name = 'hms.patient'
@@ -7,6 +9,12 @@ class Patient(models.Model):
 
     first_name = fields.Char(string='First Name', required=True)
     last_name = fields.Char(string='Last Name', required=True)
+
+    email = fields.Char(string='Email', required=True)
+
+    _sql_constraints = [
+        ('email_unique', 'UNIQUE(email)', 'The email must be unique.'),
+    ]
 
     blood_type = fields.Selection([
         ('a+', 'A+'),
@@ -31,7 +39,7 @@ class Patient(models.Model):
 
     cr_ratio = fields.Float(string='CR Ratio')
 
-    age = fields.Integer(string='Age')
+    age = fields.Integer(string = 'Age' , compute = '_compute_age' , store = True)
 
     state = fields.Selection([
         ('undetermined', 'Undetermined'),
@@ -68,3 +76,19 @@ class Patient(models.Model):
                     'message' : 'PCR is Changed to %s'%(self.pcr)
                 }
             }
+        
+    @api.depends('birth_date')
+    def _compute_age(self):
+        for record in self:
+            if record.birth_date:
+                today = fields.Date.today()
+                age = today.year - record.birth_date.year - ((today.month, today.day) < (record.birth_date.month, record.birth_date.day))
+                record.age = age
+            else:
+                record.age = 0
+
+    @api.constrains('email')
+    def _check_email(self):
+        for record in self:
+            if record.email and not re.match(r'^[\w\.-]+@[\w\.-]+\.\w+$', record.email):
+                raise ValidationError('Invalid email format.')
